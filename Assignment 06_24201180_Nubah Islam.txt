@@ -1,0 +1,273 @@
+Task 1:
+public class Product{
+  public String name="Unknown";
+  private double price;
+  private int quantity;
+  public Product(){
+   }
+  public void displayInfo(){
+    System.out.println("Product Name: "+name);
+  System.out.println("Price: $"+price);
+  }
+  public Product(String a,double i){
+    this.name=a;
+    this.price=i;
+   }
+  public void setQuantity(int i){
+    this.quantity=i;
+  }
+  public void displayInfo(boolean a){
+    System.out.println("Product Name: "+name);
+  System.out.println("Price: $"+price);
+  System.out.println("Quantity: "+quantity);
+  }
+  public double getPrice(){
+    return price;
+  }
+  public int getQuantity(){
+    return quantity;
+  }
+}
+  
+Task 2:
+public class Passenger{
+  public static int no_of_passenger;
+  public static double total_fare;
+  public String name;
+  public double fare;
+  public double bag;
+  public Passenger(String a,double f){
+    this.name=a;
+    this.fare=20*f;
+    this.total_fare+=fare;
+  }
+  public void passengerDetails(){
+    System.out.println("Name: "+ name);
+    System.out.println("Fare: "+ fare + " TK");
+    no_of_passenger++;
+  }
+  public void storeBaggageWeight(double i){
+    this.bag=i*10;
+    this.fare+=this.bag;
+    this.total_fare+=this.bag;
+  }
+}
+
+Task 3:
+public class Book{
+   public static int total_books_sold;
+   public static double total_revenue;
+   public double bookprice=150.0;
+    public String name;
+    public int dis;
+    public Book(String a,int i){
+      this.name=a;
+      this.dis=i;
+      total_books_sold++;
+       double j=calculateprice();
+       bookprice=j;
+       total_revenue+=j;
+    }
+    public void bookDetails(){
+         System.out.println("Title: " + name);
+    System.out.println("Price after Discount:"+bookprice + " TK");
+    }
+    public double calculateprice(){
+      double i =bookprice*(dis/100.0);
+      bookprice=bookprice-i;
+      return bookprice;
+    }
+}
+ Task 4:
+public class Circle{
+  public static int count;
+  private double radius;
+  public double area;
+  public Circle(int i){
+    count++;
+    radius=i;
+  }
+  public double getRadius(){
+    return radius;
+  }
+  public double area(){
+    area=Math.PI*radius*radius;
+    return area;
+  }
+}
+
+Task 5:
+public class Borrower{
+  public static int book_count[] = {3, 3, 3};
+  public static String book_name[] = {"Pather Panchali", "Durgesh Nandini", "Anandmath"};
+  public String name;
+  public String borrowbook[]=new String[9];
+  public int count;
+  public static void bookStatus(){
+    System.out.println("Available Books:");
+    for(int i=0;i<3;i++){
+      System.out.println(book_name[i]+": "+book_count[i]);
+    }
+  }
+  public Borrower(String a){
+    this.name=a;
+  }
+  public void borrowBook(String a){
+    boolean r=false;
+    for(int i=0;i<3;i++){
+      if(book_name[i]==a && book_count[i]>0){
+        borrowbook[count]=a;
+        count++;
+        book_count[i]--;
+        r=true;
+  }
+    }if(r==false){
+      System.out.println("This book is not available.");
+    }
+  }
+  public void borrowerDetails(){
+  System.out.println("Name: "+name);  
+  System.out.println("Books Borrowed:");
+  for(int i=0;i<9;i++){
+    if(borrowbook[i]!=null){
+    System.out.println(borrowbook[i]);  
+  }
+  }
+  }
+  public static int remainingBooks(String a){
+    int j=0;
+    for(int i=0;i<3;i++){
+      if(book_name[i]==a){
+        j=book_count[i];
+      }
+    }
+    return j;
+  }
+}
+Task 6:
+public class Cargo{
+  public static int idcount;
+  public static double capacity1=10;
+  public int id;
+  public String contents;
+  public double weight;
+  public boolean loaded;
+  public static double capacity(){
+        return capacity1;
+    }
+  public Cargo(String a,double i) {
+        this.id = ++idcount;
+        this.contents = a;
+        this.weight = i;
+        this.loaded = false;
+    }
+  public void details(){
+ System.out.println("Cargo ID: " + id + ", Contents: " + contents + ",  Weight: " + weight + ", Loaded: " + loaded);
+    }
+  public void load(){
+     if(loaded==false){
+     if(capacity1>=weight){
+     loaded = true;
+     capacity1=capacity1-weight;
+     System.out.println("Cargo " +id+" loaded for transport.");
+     }
+     else{
+         System.out.println("Cannot load cargo, exceeds weight capacity.");
+            }
+       }
+    }
+  public void unload(){
+        if(loaded==true){
+            loaded = false;
+            capacity1+=weight;
+            System.out.println("Cargo "+id+" unloaded.");
+        }
+  }
+}
+
+Task 7:
+
+public class Student{
+public static int total_student;
+public static int cse_student;
+public static int other_dept_student;
+public static int idcount;
+public int id;
+public String name;
+public String dept="CSE";
+public double cgpa;
+public static void printDetails(){
+  System.out.println("Total Student(s): "+total_student);
+System.out.println("CSE Student(s): "+ cse_student);
+System.out.println("Other Department Student(s): "+other_dept_student);
+}
+public Student(String a,double i){
+  total_student++;
+  idcount++;
+  this.id=idcount;
+  this.name=a;
+this.cgpa=i;
+if(dept.equals("CSE")){
+  cse_student++;
+}
+  else{
+    other_dept_student++;
+  }
+}
+public Student(String a,double i,String b){
+   total_student++;
+   idcount++;
+  this.id=idcount;
+  this.name=a;
+this.cgpa=i;
+this.dept=b;
+if(dept.equals("CSE")){
+  cse_student++;
+}
+  else{
+    other_dept_student++;
+  }
+}
+public void individualDetail(){
+  System.out.println("ID: "+id);
+System.out.println("Name: "+name);
+System.out.println("CGPA: "+cgpa);
+System.out.println("Department: "+dept);
+}
+}
+
+Task 8:
+
+public class Player{
+  public static int total;
+  public static String player[]=new String[11];
+  public static int count;
+  public String name;
+  public String country;
+  public int no;
+  public Player(String a,String b,int j){
+    total++;
+    this.name=a;
+    this.country=b;
+    this.no=j;
+      player[count]=a;
+      count++;
+    }
+  public String player_detail(){
+    String a="Player Name: "+name+"\n"+"Jersey Number: "+no+"\n"+"Country: "+country;
+return a;
+}
+ public static void info(){
+   System.out.println("Total number of players: "+total);
+System.out.print("Players enlisted so far: ");
+for(int i=0;i<count;i++){
+  System.out.print(player[i]);
+if (i<count-1){
+        System.out.print(", ");
+}
+ }
+System.out.println();
+ }
+}
+    
+

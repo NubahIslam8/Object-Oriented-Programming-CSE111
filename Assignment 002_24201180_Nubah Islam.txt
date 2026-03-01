@@ -1,0 +1,176 @@
+Task 1:
+
+//University class
+
+public class University{
+  public String name;
+  public String country;
+}
+
+
+//Tester class
+public class UniversityTester{
+  public static void main (String args[]){
+    University S1=new University();
+    University S2=new University();
+    //Printing the location of the objects
+    System.out.println(S1);
+    System.out.println(S2);
+   //Printing the intance variables of the objects without changing
+    System.out.println(S1.name);
+    System.out.println(S1.country);
+    System.out.println(S2.name);
+    System.out.println(S2.country);
+    S1.name= "Imperial College London";
+    S1.country="England";
+    S2.name="Brac University";
+    S2.country="Bangladesh";
+   //Printing the intance variables of the objects after changing 
+    System.out.println(S1.name);
+    System.out.println(S1.country);
+    System.out.println(S2.name);
+    System.out.println(S2.country);  
+  }
+}
+
+Task 2:
+public class Student{
+  public String name="Default";
+  public int id=0;
+}
+
+Task 3:
+
+public class CSECourse{
+   public String courseName="Programming Language II";
+   public String courseCode="CSE111";
+   public int credit=3;
+}
+
+Task 4:
+
+public class ImaginaryNumber{
+  public int realPart=0;
+  public int imaginaryPart=0;
+  public void printNumber(){
+    System.out.println(+realPart+" + "+imaginaryPart+"i");
+  }
+}
+
+Task 5:
+
+public class Course{
+  public String coursename;
+  public String code;
+  public int credit;
+  public void updateDetails(String a,String b,int i){
+    this.coursename=a;
+    this.code=b;
+    this.credit=i;
+  }
+    public void displayCourse(){ 
+      System.out.println("Course Name: "+coursename);
+      System.out.println("Course Code: "+code);
+      System.out.println("Course Credit: "+credit);
+}
+}
+
+Task 6:
+
+public class Assignment{
+public int tasks = 0;
+    public String difficulty;
+    public boolean submission;
+    public void printDetails(){
+     System.out.println("Number of tasks: "+tasks);
+      System.out.println("Difficulty level: "+difficulty);
+     System.out.println("Submission required: "+submission);
+    }
+public String makeOptional(){
+  if( submission == true ){
+      submission = false;
+      return "Assignment will not require submission";
+  else{
+    return "Submission is already not required";
+  }
+  }
+}
+
+Task 7:
+
+public class CellPhone{
+  public String model="Unknown";
+ public int count=0;
+ public String[]contact=new String[3];
+ public void printDetails(){
+    System.out.println("Phone Model "+model);
+  System.out.println("Contacts Stored "+count);
+  if(count>0){
+      System.out.println("Stored Contacts:");
+  }
+  for(int i=0;i<contact.length;i++){
+    if(contact[i]!=null){
+      System.out.println(contact[i]);
+    }
+  }
+  }
+  public void storeContact(String a){
+    if(count<contact.length){
+    this.contact[count]=a;
+    this.count++;
+    System.out.println("Contact Stored");
+    }
+    else{
+  System.out.println("Memory full. New contact can't be stored.");
+    }
+    }
+  }
+
+Task 8:
+
+public class Employee{
+ public String name;
+ public double salary;
+ public String designation;
+ public void newEmployee(String s1){
+  name=s1;
+  salary=30000;
+  designation="junior";
+   }
+public  void displayInfo(){
+    System.out.println("Employee Name: "+name);
+    System.out.println("Employee Salary: "+salary+" Tk");
+    System.out.println("Employee Designation: "+ designation);
+  }
+  public  void promoteEmployee(String s1){
+      if(s1.equals("senior")){
+        salary += 25000;
+      }
+      else if (s1.equals("lead")){
+        salary += 50000.0;
+      }
+      else if (s1.equals("manager")){
+        salary += 75000.0;
+      }
+      designation = s1;
+      System.out.println(name +" has been promoted to "+designation);
+      System.out.printf("New Salary: %.2f Tk\n",salary);
+  }
+  public  void calculateTax(){
+    double tax = 0.0;
+    if (salary > 50000.0){
+      tax = (salary*30)/100;
+    }
+    else if(salary > 30000.0){
+      tax = (salary*10)/100;
+    }
+    if(tax == 0.0){
+      System.out.println("No need to pay tax");
+    }
+    else{
+      System.out.printf(name +" Tax Amount: %.2f Tk\n",tax);
+    }
+  }
+}
+
+

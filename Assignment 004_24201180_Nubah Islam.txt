@@ -1,0 +1,381 @@
+Task 1:
+
+public class Student{
+  String name;
+  String prog;
+  public Student(String a,String b){
+    this.name=a;
+    this.prog=b;
+  }
+  public void updateName(String a){
+    this.name=a;
+  }
+  public void updateProgram(String a){
+    this.prog=a;
+  }
+  public String accessProgram(){
+    String a=this.prog;
+    return a;
+  }
+}
+
+Task 2:
+
+public class Toy{
+  String name;
+  int price;
+  public Toy(String a,int i){
+    this.name=a;
+    this.price=i;
+    System.out.println("A new toy has been made!");
+  }
+  public void updatePrice(int i){
+    this.price=i;
+  }
+  public void showPrice(){
+   System.out.println("price: "+price+" Taka");  
+  }
+    public void updateName(String a){
+   System.out.println("Changing old name: "+name);  
+    this.name=a;
+   System.out.println("new name: "+name);  
+  }
+}
+
+Task 3:
+public class Shape2D{
+ String shape;
+ int side1=5;
+ int side2;
+ int side3;
+ double area;
+ public Shape2D(){
+   this.shape="Square";
+   System.out.println("A Square has been created with length: "+side1);
+ }
+public Shape2D(int i,int j){
+   this.shape="Rectangle";
+   this.side1=i;
+   this.side2=j;
+   System.out.println("A Rectangle has been created with length: "+side1+" and breadth:  "+side2);
+ }  
+public Shape2D(int i,int j,String a){
+   this.shape=a;
+   this.side1=i;
+   this.side2=j;
+   System.out.println("A Triangle has been created with height: "+side1+" and base:  "+side2);
+ }   
+  public Shape2D(int i,int j,int k){
+   this.shape="Triangle1";
+   this.side1=i;
+   this.side2=j;
+   this.side3=k;
+   System.out.println("A Triangle has been created with the following sides: "+side1+", "+side2+", "+side3);
+ }   
+  public void area(){
+    if(shape.equals("Square")){
+      double area=side1*side1;
+      this.area=area;
+    System.out.println("The area of the Square is:"+"\n"+area);
+  }
+ if(shape.equals("Rectangle")){
+      double area=side1*side2;
+      this.area=area;
+    System.out.println("The area of the Rectangle is:"+"\n"+area);
+  }   
+   if(shape.equals("Triangle")){
+      double area=.5*side1*side2;
+      this.area=area;
+    System.out.println("The area of the Triangle is:"+"\n"+area);
+  }
+   if(shape.equals("Triangle1")){
+      int s1=side1+side2+side3;
+      double s=s1/2.0;
+      double a=s-side1;
+      double b=s-side2;
+      double c=s-side3;
+      this.area=Math.sqrt(s*a*b*c);
+    System.out.printf("The area of the Triangle is: %.2f\n", area);
+  } 
+  }
+}
+
+Task 4:
+
+public class Student{
+  int id;
+  double cg;
+  String course;
+  String coursex[]=new String[4];
+  int count;
+   public Student(int i){
+     this.id=i;
+     System.out.println("A student with ID "+id+" has been created.");}
+   public void addCourse(String a){
+     this.course=a;
+     if(cg==0.0){
+   System.out.println("Failed to add "+course+"\n"+"Set CG first");}
+       else if(cg<3.0 && count>=3){
+       System.out.println("Failed to add "+course+"\n"+"CG is low. Can't add more than 3 courses.");}
+       else if(cg>=3.0 && count>=4){
+      System.out.println("Failed to add " + a + "\n"+"Maximum 4 courses allowed.");}
+       else{
+       this.coursex[count]=course;
+       count++;}
+    }
+   public void storeCG(double i){
+     this.cg=i;
+   }
+   public void showAdvisee(){
+     System.out.println("Student ID: "+id+", CGPA: "+cg);
+     if(count==0){
+       System.out.println("No courses added.");}
+     else{
+       System.out.println("Added courses are:");
+     for(int i=0;i<count;i++){
+       System.out.print(coursex[i]+" ");
+       }
+     System.out.println();}
+   }
+   public void removeAllCourse(){
+  coursex=new String[4];
+        count=0;
+     }
+  public void storeID(int i){
+     this.id=i;
+   }
+ public void addCourse(String[]arr){
+        for(int i =0; i<arr.length;i++) {
+       addCourse(arr[i]);
+        }}
+  public Student(int i,double j){
+    this.id=i;
+    this.cg=j;
+    System.out.println("A student with ID "+id+" and cgpa "+cg+" has been created."); 
+  }
+}
+
+Task 5:
+
+public class Triangle{
+  int side1;
+  int side2;
+  int side3;
+  public Triangle(int a,int b,int c){
+    this.side1=a;
+    this.side2=b;
+    this.side3=c;
+   }
+  public void triangleDetails(){
+    System.out.println("Three sides of the triangle are: "+side1+", "+side2+", "+side3);
+ int perimeter=side1+side2+side3;
+ System.out.println("Perimeter: "+perimeter);
+ }
+  public String printTriangleType(){
+    if(side1==side2 && side2==side3){
+      String a="This is an Equilateral Triangle.";
+      return a;
+    }
+     else if(side1!=side2 && side2!=side3){
+      String a="This is an Scalene Triangle.";
+      return a;
+    }
+     else{
+      String a="This is an Isosceles Triangle.";
+      return a;
+    }
+  }
+  public void compareTrinagles(Triangle a){
+    if(this==a){
+      System.out.println("These two triangle objects have the same address.");}
+    else if(this!=a && this.side1==a.side1 && this.side2==a.side2 && this.side3==a.side3){
+    System.out.println("Addresses are different but the sides of the triangles are equal.");}
+   else if(this.side1+this.side2+this.side3==a.side1+a.side2+a.side3){
+     System.out.println("Only the perimeter of both triangles is equal.");
+   }
+    else{
+      System.out.println("Addresses, length of the sides and perimeter all are different.");
+    }
+    }
+}
+
+Task 6:
+public class Teacher{
+  String name;
+  String inti;
+  int count;
+  String arr[]=new String[3];
+  public Teacher(String a,String b){
+    this.name=a;
+    this.inti=b;
+    System.out.println("A new teacher has been created");
+  }
+  public void addCourse(Course a){
+    if(count<3){
+      arr[count]=a.course2;
+      count++;
+    }
+  }
+  public void printDetail(){
+  System.out.println("Name: "+name);     
+   System.out.println("Initial: "+inti);    
+   System.out.println("List of courses:");
+   for(int i=0;i<count;i++){
+     System.out.println(arr[i]);
+   }
+    }
+  }
+ public class Course{
+  String course2;
+  public Course(String a){
+    this.course2=a;
+  }
+}
+    
+Task 7:
+
+public class BracuStudent{
+  String name;
+  String location;
+  boolean pass;
+  public BracuStudent(String a,String b){
+    this.name=a;
+    this.location=b;
+}
+  public void showDetails(){
+    System.out.println("Student Name: "+name);
+    System.out.println("Lives in "+location);
+    System.out.println("Have Bus Pass? "+pass); 
+  }
+  public void getPass(){ 
+ this.pass=true; 
+ }
+  public void updateHome(String a){
+    this.location=a;
+  }
+}
+public class BracuBus{
+  String route;
+  int max=2;
+  int count;
+  String p1[];
+  public BracuBus(String a){
+  this.route=a;
+  p1=new String[max];
+  }
+  public BracuBus(String a,int i){
+    this.route=a;
+    this.max=i;
+    p1=new String[max];
+}
+  public void board(){
+    if(count==0){
+      System.out.println("No passengers");
+    }
+  }
+   public void board(BracuStudent a){
+     if(count<max){
+      if(this.route!=a.location){
+      System.out.println("You got on the wrong bus!");
+ }
+    if(a.pass==false){ 
+      System.out.println("You don't have a bus pass!");
+    }
+    if(this.route.equals(a.location) && a.pass==true){
+    p1[count]=a.name;
+         count++;
+         System.out.println(a.name+" boarded the bus.");
+     }
+     }
+     else{
+       System.out.println("Bus is full!");
+   }
+   }
+   public void board(BracuStudent a,BracuStudent b){
+    board(a);
+    board(b);
+   }
+     public void showDetails(){
+       System.out.println("Bus Route: "+route);
+       System.out.println("Passenger Count: "+count+" (Max: "+max+")");
+       System.out.println("Passengers on Board:");
+       for(int i=0;i<count;i++){
+       System.out.print(p1[i]+" ");
+       }
+       System.out.println(); 
+     }
+}
+
+Task 8:
+
+public class Student{
+    String name;
+    String sub;
+    String email;
+    String password;
+    int id;
+    boolean r = false;
+    String[]courses;
+
+    public Student(String name,int id,String sub) {
+        this.name=name;
+        this.id=id;
+        this.sub= sub;
+        this.courses = new String[0];
+        System.out.println("Student object is created");
+    }
+}
+public class Usis {
+   int totalAdvisee=0;
+   Student[]advisees=new Student[5];
+ public Usis(){
+        System.out.println("Usis is ready to use!");
+    }
+public void login(Student a){
+        if(a.email == null||a.password == null) {
+            System.out.println("Email and password need to be set.");
+        } else{
+            a.r=true;
+            System.out.println("Login successful");}}
+public void advising(Student a){
+  if(a.r==false){
+    System.out.println("Please login to advise courses!");
+  }
+  if(a.courses.length==0){
+    System.out.println("You haven't selected any courses.");
+  }
+}
+public void advising(Student a,String b,String c,String d,String e){
+  if(a.r==false){
+    System.out.println("Please login to advise courses!");
+  }
+ System.out.println("You need special approval to take more than 3 courses.");
+    }
+public void advising(Student a,String b,String c,String d){
+  if(a.r==false){
+    System.out.println("Please login to advise courses!");
+  }
+  if (a.courses.length==0 && totalAdvisee<5) {
+  a.courses=new String[]{b,c,d};
+advisees[totalAdvisee++]=a;
+System.out.println("Advising successful!");
+       }
+    }
+public void allAdviseeInfo(){
+  System.out.println("Total Advisee: " + totalAdvisee);
+  for(int i=0;i<totalAdvisee;i++){
+    System.out.println("Name: "+advisees[i].name+" ID: "+advisees[i].id+"\n"+"Department: "+advisees[i].sub);
+    System.out.println("Advised Courses: ");
+    for(int j=0;j<advisees[i].courses.length;j++){
+   System.out.print(advisees[i].courses[j]+" ");   
+  }
+    System.out.println();
+  }
+}
+}
+  
+  
+  
+  
+
+       

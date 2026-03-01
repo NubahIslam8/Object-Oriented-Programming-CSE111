@@ -1,0 +1,227 @@
+Task 1:
+
+public class BrowserHistory{
+  public static int count;
+  public String arr[];
+  public int size;
+  public BrowserHistory(int i){
+    this.size=i;
+    arr=new String[size];
+    }
+  public void showHistory(){
+    if(count==0){
+      System.out.println("No web pages visited yet.");
+    }
+    else{
+      System.out.println("Browser History:");
+      for(int i=0;i<count;i++){
+        System.out.println(arr[i]);}
+    }
+  }
+  public void visitWeb(String a){
+    if(count>=size){
+      System.out.println("History is full. Cannot visit "+a+" web page.");
+    }
+    else{
+      arr[count]=a;
+    count++;
+    System.out.println("Visited: "+a);
+    }
+  }
+  public void currentWeb(){
+    if(count==0){
+      System.out.println("You have not visited any website yet!");
+    }
+    else{
+      System.out.println("Current web page: "+arr[count-1]);
+    }
+  }
+  public void back(){
+    if(count>0){
+    arr[count-1]=null;
+    count--;
+  }
+  }
+}
+Task 2:
+
+public class CustomerService{
+  public int count;
+  public String arr[];
+  public CustomerService(int a){
+  arr=new String[a];
+  }
+  public void serveCustomer(){
+    if(count==0){
+      System.out.println("No customers to serve");
+    }
+    else{
+    System.out.println("Serving "+arr[0]); 
+    for(int i=0;i<count-1;i++){
+    arr[i]=arr[i+1];
+    }
+     count--;
+    }
+   }
+  public void addCustomer(String a){
+    if(count>=arr.length){
+      System.out.println("Queue is full. Cannot add "+a);
+    }
+    else{
+      arr[count]=a;
+      System.out.println("Added: "+arr[count]);
+      count++;
+    }
+  }
+}
+      
+Task 3:
+public class Circle extends Shape {
+  public int radius;
+  public void area(){
+    double a=Math.PI*radius*radius;
+    System.out.printf("Area of %s %s: %.2f\n", color, name, a);
+}
+}
+
+Task 4:
+
+public class Dog extends Animal{
+    public String name;
+     public Dog(){
+      System.out.println("The dog says hello!");
+    }
+    public String getName(){
+      return name;
+    }
+    public void updateSound(String a){
+      sound = a;
+}
+}
+
+Task 5:
+//Cricket_Tournament Class
+public class Cricket_Tournament extends Tournament{
+  public int teams;
+  public String type="No Type";
+  public Cricket_Tournament(){
+    super();
+  }
+  public String detail(){
+    String a="Cricket Tournament Name: "+"\n"+getName()+"\n"+"Number of Teams: "+teams+"\n"+"Type: "+type;
+    return a;
+  }
+  public Cricket_Tournament(String a,int i,String b){
+    setName(a);
+    teams=i;
+    type=b;
+  }
+}
+
+//Tennis_Tournament Class
+public class Tennis_Tournament extends Tournament{
+  public int player;
+   public Tennis_Tournament(String a,int i){
+   setName(a);
+    player=i;
+   }
+   public String detail(){
+    String a="Tennis Tournament Name: "+getName()+"\n"+"Number of Players: "+player;
+    return a;
+  }
+}
+
+Task 6:
+//book class
+public class Book extends Product{
+  public String isbn;
+  public String publisher;
+  public Book(int i,String a,int j,String k,String b){
+    super(i,a,j);
+    this.isbn=k;
+    this.publisher=b;
+  }
+  public String printDetail(){
+    String a=getIdTitlePrice()+"\n"+"ISBN: "+isbn+" Publisher: "+publisher;
+    return a;
+  }
+}
+//cd class
+
+public class CD extends Product{
+  public String band;
+  public int dur;
+  public String genre;
+  public CD(int i,String a,int j,String b,int l,String c){
+    super(i,a,j);
+    this.band=b;
+    this.dur=l;
+    this.genre=c;
+  }
+  public String printDetail(){
+    String a=getIdTitlePrice()+"\n"+"Band: "+band+" Duration: "+dur+" minutes"+"\n"+"Genre: "+genre;
+    return a;
+  }
+}
+
+Task 7:
+public class CSEStudent extends Student{
+  public static int count;
+  public static void details(){
+    System.out.println("Total CSE Students: "+count);
+System.out.println("Available Lab Based Courses: "+"\n"+"CSE110 CSE111 CSE220 CSE221");
+}
+  public CSEStudent(String a,int i){
+    super(a,i);
+    count++;
+  }
+  public void addLabBasedCourse(String a){
+    if(a=="CSE230"){
+     System.out.println("It is not a lab based course!"); 
+    }
+    else{
+    courses=courses+a+" ";
+    }
+  }
+}
+    
+Task 8:
+//player class
+public class Player extends SportsPerson {
+  public int total_goal;
+    public int total_match;
+    public double goalratio;
+   public Player(String a, String b, String c, int i, int j) {
+        super(a, b, c);
+        this.total_goal=i;
+        this.total_match =j;
+    }
+     public void calculateRatio(){
+        if (total_match!=0){
+            goalratio =(double)total_goal/total_match;
+        }
+     }
+      public void printDetails() {
+        System.out.println(getNameTeam());
+        System.out.println("Team Role: " + role);
+        System.out.println("Total Goal: " + total_goal+ ", Total Played: " + total_match);
+        System.out.printf("Goal Ratio: %.2f\n", goalratio);
+        earningPerMatch=(1000.0*total_goal)+(total_match*10);
+        System.out.println("Match Earning: " + (int)earningPerMatch + "K");
+    }
+}
+//manager class
+public class Manager extends SportsPerson{
+  public int match_win;
+  public Manager(String a, String b, String c,int i){
+        super(a, b, c);
+        this.match_win=i;
+    }
+   public void printDetails() {
+        System.out.println(getNameTeam());
+        System.out.println("Team Role: " + role);
+        System.out.println("Total Win: " + match_win);
+        earningPerMatch=match_win*1000.0;
+        System.out.println("Match Earning: "+(int)earningPerMatch+"K");
+    }
+}
